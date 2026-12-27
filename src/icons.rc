@@ -1,0 +1,13 @@
+// Sidebar icons embedded straight into TF2Inj.dll, so the module is a single
+// self-contained file with no asset folder next to it. Paths are relative to
+// this .rc file; menu.cpp decodes the PNG bytes from memory with WIC.
+ESP_PNG    RCDATA "../asset/ESP.png"
+AIMBOT_PNG RCDATA "../asset/AIMBOT.png"
+MISC_PNG   RCDATA "../asset/MISC.png"
+CONFIG_PNG RCDATA "../asset/CONFIG.png"
+LANGUAGE_PNG RCDATA "../asset/LANGUAGE.png"
+EXIT_PNG   RCDATA "../asset/EXIT.png"
+
+// Notification sounds, also embedded so no asset folder is needed at runtime.
+HIT_WAV    RCDATA "../asset/sfx/hit.wav"
+INFO_WAV   RCDATA "../asset/sfx/info.wav"

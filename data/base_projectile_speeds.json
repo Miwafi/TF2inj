@@ -1,0 +1,29 @@
+{
+  "unit": "HU/s",
+  "source": "TF2 Wiki: Projectiles (initial speed; values are approximate and may change between patches)",
+  "classes": {
+    "tf_weapon_rocketlauncher": 1100,
+    "tf_weapon_rocketlauncher_directhit": 1100,
+    "tf_weapon_rocketlauncher_airstrike": 1100,
+    "tf_weapon_particle_cannon": 1100,
+    "tf_weapon_raygun": 1200,
+    "tf_weapon_drg_pomson": 1200,
+    "tf_weapon_grenadelauncher": 1211.6,
+    "tf_weapon_cannon": 1211.6,
+    "tf_weapon_pipebomblauncher": 925.38,
+    "tf_weapon_flaregun": 2000,
+    "tf_weapon_flaregun_revenge": 2000,
+    "tf_weapon_compound_bow": 2600,
+    "tf_weapon_crossbow": 2400,
+    "tf_weapon_syringegun_medic": 1000,
+    "tf_weapon_cleaver": 3000,
+    "tf_weapon_jar": 1017.9,
+    "tf_weapon_jar_milk": 1019.9,
+    "tf_weapon_mechanical_arm": 700,
+    "tf_weapon_grapplinghook": 1500
+  },
+  "items": {
+    "308": 1513.3,
+    "996": 1453.9
+  }
+}

@@ -1,0 +1,285 @@
+{
+  "sdk_root": "source-sdk-2013/src/game",
+  "sdk_commit": "e1f1fd42271805072f052051c26c21caa2c87b04",
+  "gravity": {
+    "sv_gravity": 800,
+    "unit": "HU/s^2",
+    "note": "Source's SetGravity() value is a multiplier of sv_gravity. Actual acceleration = gravity_scale * sv_gravity * TFGameRules gravity multiplier. MOVETYPE_FLY ignores gravity."
+  },
+  "classes": {
+    "tf_weapon_rocketlauncher": {
+      "move_type": "FLY",
+      "gravity_scale": 0.0,
+      "forward_speed": 1100,
+      "up_boost": 0,
+      "source": [
+        "shared/tf/tf_weaponbase_rocket.cpp:153 (MOVETYPE_FLY)",
+        "shared/tf/tf_weaponbase_rocket.cpp:164 (SetGravity 0)",
+        "shared/tf/tf_weaponbase_rocket.cpp:274 (1100 HU/s)"
+      ],
+      "note": "SetGravity(0) would mean default gravity, but MOVETYPE_FLY bypasses gravity entirely."
+    },
+    "tf_weapon_rocketlauncher_directhit": {
+      "move_type": "FLY",
+      "gravity_scale": 0.0,
+      "forward_speed": 1100,
+      "up_boost": 0,
+      "source": [
+        "shared/tf/tf_weaponbase_rocket.cpp:153",
+        "shared/tf/tf_weaponbase_rocket.cpp:274"
+      ]
+    },
+    "tf_weapon_rocketlauncher_airstrike": {
+      "move_type": "FLY",
+      "gravity_scale": 0.0,
+      "forward_speed": 1100,
+      "up_boost": 0,
+      "source": [
+        "shared/tf/tf_weaponbase_rocket.cpp:153",
+        "shared/tf/tf_weaponbase_rocket.cpp:274"
+      ]
+    },
+    "tf_weapon_rocketlauncher_fireball": {
+      "move_type": "FLY",
+      "gravity_scale": 0.0,
+      "forward_speed": 3000,
+      "up_boost": 0,
+      "max_distance": 500,
+      "source": [
+        "shared/tf/tf_projectile_dragons_fury.cpp:33 (max distance 500)",
+        "shared/tf/tf_projectile_dragons_fury.cpp:34 (speed 3000)",
+        "shared/tf/tf_projectile_dragons_fury.cpp:73-77 (MOVETYPE_FLY)"
+      ],
+      "note": "Fireball is distance-limited to 500 HU and lifetime-limited to 0.5 s."
+    },
+    "tf_weapon_particle_cannon": {
+      "move_type": "FLY",
+      "gravity_scale": 0.0,
+      "forward_speed": 1100,
+      "up_boost": 0,
+      "source": [
+        "shared/tf/tf_weapon_particle_cannon.cpp:72-82 (speed 1100, gravity 0)",
+        "server/tf/tf_projectile_energy_ball.h:16 (inherits CTFBaseRocket)",
+        "shared/tf/tf_weaponbase_rocket.cpp:153 (MOVETYPE_FLY)"
+      ]
+    },
+    "tf_weapon_raygun": {
+      "move_type": "FLY",
+      "gravity_scale": 0.0,
+      "forward_speed": 1200,
+      "up_boost": 0,
+      "source": [
+        "shared/tf/tf_weapon_raygun.cpp:214-224 (speed 1200, gravity 0)",
+        "shared/tf/tf_projectile_energy_ring.cpp:187 (MOVETYPE_FLY)"
+      ]
+    },
+    "tf_weapon_drg_pomson": {
+      "move_type": "FLY",
+      "gravity_scale": 0.0,
+      "forward_speed": 1200,
+      "up_boost": 0,
+      "source": [
+        "shared/tf/tf_weapon_raygun.cpp:214-224",
+        "shared/tf/tf_projectile_energy_ring.cpp:187"
+      ]
+    },
+    "tf_weapon_mechanical_arm": {
+      "move_type": "FLY",
+      "gravity_scale": 0.0,
+      "forward_speed": 700,
+      "up_boost": 0,
+      "source": [
+        "shared/tf/tf_weapon_mechanical_arm.cpp:47 (orb speed 700)",
+        "shared/tf/tf_weapon_mechanical_arm.cpp:603 (SetGravity 0)",
+        "shared/tf/tf_weapon_mechanical_arm.cpp:585-600 (MOVETYPE_FLY)"
+      ]
+    },
+    "tf_weapon_flaregun": {
+      "move_type": "FLYGRAVITY",
+      "gravity_scale": 0.3,
+      "forward_speed": 2000,
+      "up_boost": 0,
+      "source": [
+        "server/tf/tf_projectile_flare.cpp:19 (gravity 0.3)",
+        "server/tf/tf_projectile_flare.cpp:20 (speed 2000)",
+        "server/tf/tf_projectile_flare.cpp:115-120 (MOVETYPE_FLYGRAVITY)"
+      ]
+    },
+    "tf_weapon_flaregun_revenge": {
+      "move_type": "FLYGRAVITY",
+      "gravity_scale": 0.3,
+      "forward_speed": 2000,
+      "up_boost": 0,
+      "source": [
+        "server/tf/tf_projectile_flare.cpp:19-20",
+        "server/tf/tf_projectile_flare.cpp:115-120"
+      ]
+    },
+    "tf_weapon_compound_bow": {
+      "move_type": "FLYGRAVITY",
+      "gravity_scale": 0.1,
+      "gravity_scale_range": [0.5, 0.1],
+      "forward_speed": 2600,
+      "forward_speed_range": [1800, 2600],
+      "up_boost": 0,
+      "source": [
+        "shared/tf/tf_weapon_compound_bow.cpp:306-310 (1800-2600 by charge)",
+        "shared/tf/tf_weapon_compound_bow.cpp:314-316 (gravity 0.5-0.1 by charge)",
+        "server/tf/tf_projectile_arrow.cpp:165,232"
+      ],
+      "note": "Values are full charge; uncharged is 1800 HU/s and gravity 0.5."
+    },
+    "tf_weapon_crossbow": {
+      "move_type": "FLYGRAVITY",
+      "gravity_scale": 0.2,
+      "forward_speed": 2400,
+      "up_boost": 0,
+      "source": [
+        "shared/tf/tf_weapon_rocketlauncher.cpp:751-763 (speed 2400, gravity 0.2)",
+        "server/tf/tf_projectile_arrow.cpp:165,232"
+      ]
+    },
+    "tf_weapon_shotgun_building_rescue": {
+      "move_type": "FLYGRAVITY",
+      "gravity_scale": 0.2,
+      "forward_speed": 2400,
+      "up_boost": 0,
+      "source": [
+        "shared/tf/tf_weapon_shotgun.cpp:507-515 (speed 2400, gravity 0.2)",
+        "server/tf/tf_projectile_arrow.cpp:165,232"
+      ]
+    },
+    "tf_weapon_syringegun_medic": {
+      "move_type": "FLYGRAVITY",
+      "gravity_scale": 0.3,
+      "forward_speed": 1000,
+      "up_boost": 0,
+      "source": [
+        "shared/tf/tf_projectile_nail.cpp:46-47 (gravity 0.3, speed 1000)",
+        "shared/tf/tf_projectile_nail.cpp:70-73"
+      ]
+    },
+    "tf_weapon_jar": {
+      "move_type": "VPHYSICS",
+      "gravity_scale": 0.4,
+      "forward_speed": 1000,
+      "up_boost": 200,
+      "friction": 0.2,
+      "elasticity": 0.45,
+      "source": [
+        "shared/tf/tf_weapon_jar.cpp:84 (1000 HU/s)",
+        "shared/tf/tf_weapon_jar.cpp:153-157 (up 200)",
+        "shared/tf/tf_weaponbase_grenadeproj.cpp:245-247 (gravity 0.4, friction 0.2, elasticity 0.45)"
+      ]
+    },
+    "tf_weapon_jar_milk": {
+      "move_type": "VPHYSICS",
+      "gravity_scale": 0.4,
+      "forward_speed": 1000,
+      "up_boost": 200,
+      "friction": 0.2,
+      "elasticity": 0.45,
+      "source": [
+        "shared/tf/tf_weapon_jar.cpp:84,153-157",
+        "shared/tf/tf_weaponbase_grenadeproj.cpp:245-247"
+      ]
+    },
+    "tf_weapon_jar_gas": {
+      "move_type": "VPHYSICS",
+      "gravity_scale": 0.4,
+      "forward_speed": 2000,
+      "up_boost": 200,
+      "friction": 0.2,
+      "elasticity": 0.45,
+      "source": [
+        "shared/tf/tf_weapon_jar_gas.h:31 (2000 HU/s)",
+        "shared/tf/tf_weapon_jar_gas.cpp:115-118",
+        "shared/tf/tf_weaponbase_grenadeproj.cpp:245-247"
+      ]
+    },
+    "tf_weapon_cleaver": {
+      "move_type": "VPHYSICS",
+      "gravity_scale": 0.4,
+      "forward_speed": 3000,
+      "up_boost": 0,
+      "friction": 0.2,
+      "elasticity": 0.45,
+      "speed_total": 3000,
+      "source": [
+        "shared/tf/tf_weapon_jar.cpp:906-913 (normalized 10:1 direction * 3000)",
+        "shared/tf/tf_weaponbase_grenadeproj.cpp:245-247"
+      ],
+      "note": "Direction includes an upward component; total speed is 3000."
+    },
+    "tf_weapon_grenadelauncher": {
+      "move_type": "VPHYSICS",
+      "gravity_scale": 0.4,
+      "forward_speed": 1200,
+      "up_boost": 200,
+      "friction": 0.2,
+      "elasticity": 0.45,
+      "source": [
+        "shared/tf/tf_weapon_grenadelauncher.cpp:83 (1200 HU/s)",
+        "shared/tf/tf_weapon_grenadelauncher.cpp:469-480 (applies mult_projectile_speed)",
+        "shared/tf/tf_weaponbase_gun.cpp:685-690 (adds 200 upward)",
+        "shared/tf/tf_weaponbase_grenadeproj.cpp:245-247 (gravity 0.4)"
+      ]
+    },
+    "tf_weapon_cannon": {
+      "move_type": "VPHYSICS",
+      "gravity_scale": 0.4,
+      "forward_speed": 1200,
+      "up_boost": 200,
+      "friction": 0.2,
+      "elasticity": 0.45,
+      "source": [
+        "shared/tf/tf_weapon_grenadelauncher.cpp:83,469-480 (TFCannon inherits CTFGrenadeLauncher)",
+        "shared/tf/tf_weaponbase_gun.cpp:685-690",
+        "shared/tf/tf_weaponbase_grenadeproj.cpp:245-247"
+      ]
+    },
+    "tf_weapon_pipebomblauncher": {
+      "move_type": "VPHYSICS",
+      "gravity_scale": 0.4,
+      "forward_speed": 2400,
+      "forward_speed_range": [900, 2400],
+      "up_boost": 200,
+      "friction": 0.2,
+      "elasticity": 0.45,
+      "source": [
+        "shared/tf/tf_weapon_pipebomblauncher.h:28-29 (900-2400 HU/s)",
+        "shared/tf/tf_weapon_pipebomblauncher.cpp:353-361",
+        "shared/tf/tf_weaponbase_gun.cpp:685-690 (adds 200 upward)",
+        "shared/tf/tf_weaponbase_grenadeproj.cpp:245-247"
+      ],
+      "note": "Range is charge-based; 900 HU/s at no charge and 2400 HU/s at full charge."
+    },
+    "tf_weapon_bat_wood": {
+      "move_type": "VPHYSICS",
+      "gravity_scale": 0.4,
+      "forward_speed": 3000,
+      "up_boost": 0,
+      "speed_total": 3000,
+      "friction": 0.2,
+      "elasticity": 0.45,
+      "source": [
+        "shared/tf/tf_weapon_bat.cpp:108 (tf_scout_stunball_base_speed 3000)",
+        "shared/tf/tf_weapon_bat.cpp:232-244",
+        "shared/tf/tf_weaponbase_grenadeproj.cpp:245-247"
+      ]
+    },
+    "tf_weapon_bat_giftwrap": {
+      "move_type": "VPHYSICS",
+      "gravity_scale": 0.4,
+      "forward_speed": 3000,
+      "up_boost": 0,
+      "speed_total": 3000,
+      "friction": 0.2,
+      "elasticity": 0.45,
+      "source": [
+        "shared/tf/tf_weapon_bat.cpp:108,232-244",
+        "shared/tf/tf_weaponbase_grenadeproj.cpp:245-247"
+      ]
+    }
+  }
+}
